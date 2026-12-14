@@ -65,16 +65,8 @@ unsigned int Span::longestSpan() const {
 		throw SpanException();
 	}
 
-	std::vector<int> sorted = numbers;
-	std::sort(sorted.begin(), sorted.end());
+	int minVal = *std::min_element(numbers.begin(), numbers.end());
+	int maxVal = *std::max_element(numbers.begin(), numbers.end());
 
-	unsigned int Span = static_cast<unsigned int>(sorted[1]) - static_cast<unsigned int>(sorted[0]);
-
-	for (size_t i = 1; i < sorted.size() - 1; ++i) {
-		unsigned int diff = static_cast<unsigned int>(sorted[i + 1]) - static_cast<unsigned int>(sorted[i]);
-		if (diff > Span)
-			Span = diff;
-	}
-
-	return (Span);
+	return (static_cast<unsigned int>(maxVal) - static_cast<unsigned int>(minVal));
 }
