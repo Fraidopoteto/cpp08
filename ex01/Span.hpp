@@ -13,6 +13,12 @@ class Span {
 		Span& operator=(const Span& other);
 		~Span();
 
+		class SpanException : public std::exception
+		{
+			public:
+				virtual const char* what() const throw();
+		};
+
 		class MaxSizeException : public std::exception
 		{
 			public:

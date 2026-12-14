@@ -32,7 +32,7 @@ int main() {
 		int d;
 	
 		if (!(iss >> d) || !iss.eof()) {
-			std::cout << "Error: INT_MIN/INT_MAX!\n";
+			std::cout << "Error: wrong input";
 			continue;
 		}
 	
@@ -45,4 +45,16 @@ int main() {
 	}
 	std::cout << "\n\nContainer content: ";
 	sp.printNumbers();
+
+	std::cout << "\n\n=====Test shortest/longestSpan()=====\n\n\n";
+
+	try {
+		unsigned int shortest = sp.shortestSpan();
+		unsigned int longest = sp.longestSpan();
+
+		std::cout << "shortest span: " << shortest << "\n";
+		std::cout << "longest span:  " << longest << "\n";
+	} catch (const std::exception& e) {
+		std::cerr << e.what() << std::endl;
+	}
 }

@@ -1,5 +1,7 @@
 #include "Span.hpp"
 #include <iostream>
+#include <iostream>
+#include <algorithm>
 
 Span::Span() : maxSize(0) {}
 
@@ -19,7 +21,11 @@ Span& Span::operator=(const Span& src)
 Span::~Span() {}
 
 const char* Span::MaxSizeException::what() const throw() {
-	return("Exeption: container is already full!");
+	return("Exeption: Container is already full!");
+}
+
+const char* Span::SpanException::what() const throw() {
+	return("Exeption: Can not find span!");
 }
 
 void Span::addNumber(const int d) {
@@ -33,4 +39,42 @@ void Span::printNumbers() const {
 		std::cout << *it << " ";
 	}
 	std::cout << std::endl;
+}
+
+unsigned int Span::shortestSpan() const {
+	if (numbers.size() <= 1) {
+		throw SpanException();
+	}
+
+	std::vector<int> sorted = numbers;
+	std::sort(sorted.begin(), sorted.end());
+
+	unsigned int Span = static_cast<unsigned int>(sorted[1]) - static_cast<unsigned int>(sorted[0]);
+
+	for (size_t i = 1; i < sorted.size() - 1; ++i) {
+		unsigned int diff = static_cast<unsigned int>(sorted[i + 1]) - static_cast<unsigned int>(sorted[i]);
+		if (diff < Span)
+			Span = diff;
+	}
+
+	return (Span);
+}
+
+unsigned int Span::longestSpan() const {
+	if (numbers.size() <= 1) {
+		throw SpanException();
+	}
+
+	std::vector<int> sorted = numbers;
+	std::sort(sorted.begin(), sorted.end());
+
+	unsigned int Span = static_cast<unsigned int>(sorted[1]) - static_cast<unsigned int>(sorted[0]);
+
+	for (size_t i = 1; i < sorted.size() - 1; ++i) {
+		unsigned int diff = static_cast<unsigned int>(sorted[i + 1]) - static_cast<unsigned int>(sorted[i]);
+		if (diff > Span)
+			Span = diff;
+	}
+
+	return (Span);
 }
